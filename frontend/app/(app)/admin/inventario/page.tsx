@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import PageHeader from "@/components/ui/PageHeader";
 import { getInventario, uploadInventario } from "@/lib/store";
 import type { InventarioMeta, Producto } from "@/lib/types";
-import { formatDateTime, formatNumber } from "@/lib/utils";
+import { formatDateTime, formatNumber, formatQty } from "@/lib/utils";
 
 const MAX_FILAS = 500;
 
@@ -161,7 +161,7 @@ export default function InventarioAdminPage() {
                   <td className="px-4 py-2.5 font-mono text-xs">{p.sku}</td>
                   <td className="px-4 py-2.5">{p.nombre}</td>
                   <td className="px-4 py-2.5 text-fg-subtle">{p.um}</td>
-                  <td className="px-4 py-2.5 text-right font-mono tabular-nums">{formatNumber(p.teorico, 0)}</td>
+                  <td className="px-4 py-2.5 text-right font-mono tabular-nums">{formatQty(p.teorico)}</td>
                   <td className="px-4 py-2.5 text-right font-mono tabular-nums">{formatNumber(p.costo, 2)}</td>
                 </tr>
               ))

@@ -12,6 +12,13 @@ export function formatNumber(value: number, decimals = 2): string {
   }).format(value);
 }
 
+/** Cantidad SAP. Conserva decimales; no redondea a entero. */
+export function formatQty(value: number): string {
+  return new Intl.NumberFormat("es-MX", {
+    maximumFractionDigits: 6,
+  }).format(value);
+}
+
 export function formatMoney(value: number, decimals = 2): string {
   return new Intl.NumberFormat("es-MX", {
     style: "currency",
